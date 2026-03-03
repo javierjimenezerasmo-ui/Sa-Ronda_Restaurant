@@ -1,0 +1,94 @@
+export const menuData =[
+    {
+        category: "ENTRANTES Y RACIONES - STARTERS AND APPETISERS - VORSPEISEN UND PORTIONEN",
+        items:[
+            { name: "Ensaladilla Rusa (especialidad de la casa)", price: "10,00 €", desc: "Russian salad (house speciality) | Bunter Kartoffelsalat (Spezialität des Hauses)" },
+            { name: "Croquetas Variadas caseras (pollo y espinacas)", price: "9,00 €", desc: "Assorted croquettes (chicken and spinach) | Gemischte Kroketten (Hähnchen und Spinat)" },
+            { name: "Croquetas de Rabo, Cabrales o jamón ibérico (unidad)", price: "2,50 €", desc: "Croquettes with Cabrales cheese or Iberian ham (unit) | Kroketten mit Cabrales-Käse oder iberischem Schinken (Stück)" },
+            { name: "Pulpo Mallorquín de roca a la plancha", price: "18,00 €", desc: "Grilled Majorcan rock octopus | Mallorquinischer Klippen-Oktopus von der Bratplatte" },
+            { name: "Champiñones al ajillo", price: "7,00 €", desc: "Garlic sautéed mushrooms | Champignons mit Knoblauch" },
+            { name: "Rabas de calamar", price: "11,00 €", desc: "Squid rings | Tintenfischringe" },
+            { name: "Pimientos de padrón", price: "7,00 €", desc: "Padrón peppers | Padrón-Paprikaschoten" },
+            { name: "Chipirones rebozados", price: "12,00 €", desc: "Baby squid in batter | Panierte Tintenfischchen" },
+            { name: "Salpicón de langostinos (Sólo en verano)", price: "12,00 €", desc: "Mediterranean prawn salad (summer only) | Garnelensalat (Nur im Sommer)" },
+            { name: "Boquerones en vinagre (Caseros)", price: "11,00 €", desc: "European anchovies in vinegar (homemade) | Sardellen in Essig (hausgemacht)" },
+            { name: "Anchoas de Santoña", price: "16,00 €", desc: "Santoña anchovies | Anschovis aus Santoña" },
+            { name: "Huevos rotos con rabo de toro (Buenísimos)", price: "17,00 €", desc: "Fried, broken eggs with oxtail (delicious) | Spiegeleier mit Ochsenschwanz (köstlich)" },
+            { name: "Albóndigas en salsa", price: "8,00 €", desc: "Meatballs in sauce | Fleischbällchen in Sauce" },
+            { name: "Pincho de tortilla", price: "4,00 €", desc: "Omelette spanish | Omelett-Spieß" },
+            { name: "Mejillones plancha o marinera", price: "15,00 €", desc: "Grilled mussels or mussels a la marinière | Miesmuscheln von der Bratplatte oder auf Seemannsart" },
+            { name: "Mollejas de ternera", price: "17,00 €", desc: "Veal sweetbreads | Kutteln vom Kalb" },
+            { name: "Patatas bravas", price: "5,00 €", desc: "Patatas bravas | Pikante Kartoffeln" },
+            { name: "Pica-Pica de pulpo de roca", price: "12,00 €", desc: "Spicy cuttlefish pica-pica | Sepia-Häppchen" },
+            { name: "Callos (caseros)", price: "10,00 €", desc: "Tripe (homemade) | Kutteln (hausgemacht)" },
+            { name: "Gambas al ajillo", price: "15,00 €", desc: "Shrimp scampi | Shrimps Scampi" },
+            { name: "Morcilla de Burgos con pimientos", price: "12,00 €", desc: "Burgos black pudding with roasted peppers | Blutwurst aus Burgos mit Paprikaschoten" },
+            { name: "Cazón en adobo", price: "10,00 €", desc: "Marinated dogfish | Hundshai in Marinade" },
+            { name: "Boquerones rebozados", price: "15,00 €", desc: "Deep-fried whitebait | Panierte Sardellen" },
+            { name: "Pan, aceitunas y alioli (por persona)", price: "1,50 €", desc: "Bread, olives and alioli (per person) | Brot, Oliven und Aioli (pro Person)" },
+            { name: "Pan (por persona)", price: "1,00 €", desc: "Bread (per person) | Brot (pro Person)" }
+        ]
+    },
+    {
+        category: "ENSALADAS - SALADS - SALATE",
+        items:[
+            { name: "Ensalada Sa Ronda (Tomate, ventresca, huevo, rúcula y patata)", price: "14,00 €", desc: "" },
+            { name: "Ensalada mixta (Lechuga, tomate, cebolla morada, atún, huevo y espárragos)", price: "12,00 €", desc: "" },
+            { name: "Ensalada César (Lechuga, queso, pollo y salsa César)", price: "14,00 €", desc: "" }
+        ]
+    },
+    {
+        category: "PAELLAS - PAELLAS - PAELLA-GERICHTE (mínimo 2 personas, precio por persona)",
+        items:[
+            { name: "Mixta", price: "18,00 €", desc: "" },
+            { name: "Negra con sepia", price: "18,00 €", desc: "" },
+            { name: "Fideuà", price: "18,00 €", desc: "" },
+            { name: "Marisco", price: "20,00 €", desc: "" },
+            { name: "Bogavante", price: "24,00 €", desc: "" }
+        ]
+    },
+    {
+        category: "ARROCES CALDOSOS - RICE BROTHS - REIS IN BRÜHE (mínimo 2 personas, precio por persona)",
+        items:[
+            { name: "Marinera", price: "20,00 €", desc: "" },
+            { name: "Bogavante", price: "24,00 €", desc: "" }
+        ]
+    },
+    {
+        category: "CARNES - MEATS - FLEISCHGERICHTE",
+        items:[
+            { name: "Chuletón de vaca (30 días de maduración) 1/2 kg aprox.", price: "24,00 €", desc: "" },
+            { name: "Chuletón de vaca (30 días de maduración) 1 kg aprox.", price: "46,00 €", desc: "" },
+            { name: "Solomillo de cebón", price: "19,50 €", desc: "" },
+            { name: "Entrecot de cebón alto", price: "19,00 €", desc: "" },
+            { name: "Chuletitas de cordero lechal (fritas o plancha)", price: "19,00 €", desc: "" },
+            { name: "Secreto de cerdo ibérico Extra", price: "18,00 €", desc: "" },
+            { name: "Cachopo de ternera con jamón, Cabrales o Mahonés", price: "30,00 €", desc: "" }
+        ]
+    },
+    {
+        category: "PESCADOS Y MARISCOS - FISH AND SEAFOOD - FISCH UND MEERESFRÜCHTE",
+        items:[
+            { name: "Bacalao a la Vizcaína", price: "18,00 €", desc: "" },
+            { name: "Lenguado", price: "S/P", desc: "" },
+            { name: "Pescado fresco del día", price: "S/P", desc: "" },
+            { name: "Merluza de pincho", price: "18,00 €", desc: "" },
+            { name: "Lubina a la espalda de 1 kg (2 pers.)", price: "38,00 €", desc: "" },
+            { name: "Rodaballo (2 pers.)", price: "45,00 €", desc: "" },
+            { name: "Bogavante con huevos rotos (2 pers.)", price: "44,00 €", desc: "" }
+        ]
+    },
+    {
+        category: "POSTRES - DESSERTS - NACHSPEISEN",
+        items:[
+            { name: "Cardenal de Lloseta", price: "6,00 €", desc: "" },
+            { name: "Tarta de Oreo", price: "4,00 €", desc: "" },
+            { name: "Canutillos rellenos de crema (unidad)", price: "3,00 €", desc: "" },
+            { name: "Flan", price: "4,00 €", desc: "" },
+            { name: "Pudín", price: "4,00 €", desc: "" },
+            { name: "Fruta del tiempo", price: "3,00 €", desc: "" },
+            { name: "Gotxua", price: "5,00 €", desc: "" },
+            { name: "Banoffee de plátano casero", price: "5,00 €", desc: "" }
+        ]
+    }
+];

@@ -1,0 +1,161 @@
+import { menuData } from './menu_data.js';
+
+document.addEventListener('DOMContentLoaded', () => {
+    
+    lucide.createIcons();
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from(".hero-img", {
+        scale: 1.1,
+        duration: 1.5,
+        ease: "power2.out"
+    });
+
+    gsap.utils.toArray('.gs-reveal').forEach((elem) => {
+        gsap.from(elem, {
+            y: 40,
+            opacity: 0,
+            duration: 1,
+            ease: "power3.out",
+            delay: 0.2
+        });
+    });
+
+    gsap.utils.toArray('.gs-fade').forEach((elem) => {
+        gsap.from(elem, {
+            scrollTrigger: {
+                trigger: elem,
+                start: "top 85%",
+            },
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power2.out"
+        });
+    });
+
+    gsap.utils.toArray('.gs-card').forEach((elem, i) => {
+        gsap.from(elem, {
+            scrollTrigger: {
+                trigger: elem,
+                start: "top 90%",
+            },
+            y: 30,
+            opacity: 0,
+            duration: 0.6,
+            delay: (i % 3) * 0.1,
+            ease: "power2.out"
+        });
+    });
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('bg-black/80');
+            navbar.classList.remove('bg-black/20');
+        } else {
+            navbar.classList.add('bg-black/20');
+            navbar.classList.remove('bg-black/80');
+        }
+    });
+
+    const aboutBtn = document.getElementById('about-btn');
+    const aboutContent = document.getElementById('about-content');
+    
+    if (aboutBtn && aboutContent) {
+        aboutBtn.addEventListener('click', () => {
+            aboutBtn.style.display = 'none';
+            aboutContent.classList.remove('max-h-0', 'opacity-0');
+            aboutContent.classList.add('max-h-[1000px]', 'opacity-100', 'mt-6');
+        });
+    }
+
+    const renderMenu = () => {
+        const container = document.getElementById('menu-container');
+        if (!container) return;
+
+        let html = '';
+        menuData.forEach(section => {
+            html += `
+                <div class="mb-12">
+                    <h3 class="text-xl md:text-2xl font-bold text-olive mb-6 border-b border-gray-200 pb-2">${section.category}</h3>
+                    <div class="space-y-4">
+            `;
+            
+            section.items.forEach(item => {
+                html += `
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline border-b border-gray-100 pb-3">
+                        <div class="pr-4">
+                            <h4 class="font-bold text-dark text-lg">${item.name}</h4>
+                            ${item.desc ? `<p class="text-sm text-gray-500 mt-1 italic font-light">${item.desc}</p>` : ''}
+                        </div>
+                        <div class="text-terracotta font-semibold whitespace-nowrap mt-2 sm:mt-0 text-lg">
+                            ${item.price}
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+        });
+        
+        container.innerHTML = html;
+    };
+
+    renderMenu();
+
+    const fullMenuModal = document.getElementById('full-menu-modal');
+    const openMenuBtn = document.getElementById('open-menu-btn');
+    const closeMenuBtn = document.getElementById('close-menu-btn');
+
+    if (openMenuBtn && closeMenuBtn && fullMenuModal) {
+        openMenuBtn.addEventListener('click', () => {
+            fullMenuModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            fullMenuModal.scrollTop = 0;
+            gsap.fromTo(fullMenuModal, 
+                { opacity: 0, y: 20 }, 
+                { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }
+            );
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            gsap.to(fullMenuModal, {
+                opacity: 0,
+                y: 20,
+                duration: 0.3,
+                ease: "power2.in",
+                onComplete: () => {
+                    fullMenuModal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    }
+
+    const reservationForm = document.getElementById('reservation-form');
+    if (reservationForm) {
+        reservationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = reservationForm.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i data-lucide="check-circle" class="w-5 h-5"></i> Solicitud enviada';
+            btn.classList.replace('bg-terracotta', 'bg-olive');
+            btn.classList.replace('hover:bg-terracotta-dark', 'hover:bg-[#5a5e4d]');
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                reservationForm.reset();
+                btn.innerHTML = originalText;
+                btn.classList.replace('bg-olive', 'bg-terracotta');
+                btn.classList.replace('hover:bg-[#5a5e4d]', 'hover:bg-terracotta-dark');
+                lucide.createIcons();
+            }, 3000);
+        });
+    }
+});
